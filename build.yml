@@ -1,0 +1,52 @@
+{
+ "name": "build",
+ "on": [
+  "push",
+  "workflow_dispatch"
+ ],
+ "jobs": {
+  "build": {
+   "runs-on": "ubuntu-latest",
+   "strategy": {
+    "fail-fast": false,
+    "matrix": {
+     "include": [
+      {
+       "flag": "ROTATE",
+       "name": "rot"
+      },
+      {
+       "flag": "SKEW",
+       "name": "skew"
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "uses": "actions/setup-java@v4",
+     "with": {
+      "distribution": "temurin",
+      "java-version": "17"
+     }
+    },
+    {
+     "uses": "gradle/actions/setup-gradle@v3",
+     "with": {
+      "gradle-version": "8.4"
+     }
+    },
+    {
+     "run": "echo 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 | base64 -d | tar xz && cd ios27-anim-module && sed -i \"s/ENABLE_${{ matrix.flag }} = false;/ENABLE_${{ matrix.flag }} = true;/\" app/src/main/java/dev/ios27anim/Config.java && sed -i \"s/applicationId 'dev.ios27anim'/applicationId 'dev.ios27anim.${{ matrix.name }}'/\" app/build.gradle && sed -i \"s/iOS27 Anim (HiOS)/iOS27 Anim ${{ matrix.name }}/\" app/src/main/AndroidManifest.xml && gradle assembleDebug --no-daemon"
+    },
+    {
+     "uses": "actions/upload-artifact@v4",
+     "with": {
+      "name": "ios27-${{ matrix.name }}-v06-apk",
+      "path": "ios27-anim-module/app/build/outputs/apk/debug/*.apk"
+     }
+    }
+   ]
+  }
+ }
+}
